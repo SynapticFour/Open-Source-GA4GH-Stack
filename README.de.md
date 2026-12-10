@@ -21,7 +21,7 @@ Die englische Seite ist [README.md](README.md). Sie ist die Ausgangssprache. Die
 ## Grenzen
 
 - Die Integrationsschicht steht unter MIT. Nicht jedes Upstream-Image steht unter MIT oder Apache-2.0. MongoDB auf dem Beacon-Pfad ist `mongo:5.0.32` unter der SSPL (STACK-OSS-001).
-- Am Rand gibt es keine Prüfung von GA4GH Passports oder Visas. [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+- Datei, Abfrage und Auswertung sitzen hier als getrennte Upstream-Dienste: DRS, Beacon, WES und TES. Wer diese Person ist, und ob sie diesen Fall jetzt sehen darf, entscheidet dieses Kit nicht. oauth2-proxy prüft nur, dass jemand angemeldet ist. Ein Siegel, das jemand außen prüfen kann, bleibt bei [HELIOS](https://github.com/SynapticFour/HELIOS), nicht in diesem Kit. [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - Caddy bleibt auf dem gleitenden Tag `caddy:2-alpine`.
 - RO-Crate und eine signierte Prüfspur bleiben bei [HELIOS](https://github.com/SynapticFour/HELIOS).
 
