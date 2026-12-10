@@ -110,7 +110,7 @@ jobs:
           path: helixtest-upstream
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@1.91.1
+        uses: dtolnay/rust-toolchain@1.120.0
 
       - name: Run HelixTest (phase 1, beacon-only)
         if: steps.wait.outputs.beacon_ready == 'true'

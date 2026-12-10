@@ -90,7 +90,7 @@ jobs:
           path: helixtest-upstream
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@1.91.1
+        uses: dtolnay/rust-toolchain@1.120.0
 
       - name: Run HelixTest (phase 2, WES only)
         if: steps.wait.outputs.wes_ready == 'true'
