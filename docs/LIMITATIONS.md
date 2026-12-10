@@ -59,7 +59,7 @@ On **HPC login nodes**, operating multiple runtimes and log formats is **more de
 
 Nothing in this kit automatically records a **DAG** of “**which WES run read which DRS objects**” suitable for publication compliance out of the box. Labs must bolt on workflow metadata, passports, and archival tooling themselves.
 
-**Ferrum Lab Kit:** a deploy generator around a pinned Ferrum image. It does **not** implement GA4GH protocol logic and does **not** ship RO-Crate or signed provenance. Cross-service evidence (JSON / PDF / RO-Crate) is **[HELIOS](https://github.com/SynapticFour/HELIOS)** (`helios-audit` 0.1.2, the PyPI version recorded in 2026-10; git tag `v0.1.2`; Early Access).
+**Ferrum Lab Kit:** a deploy generator around a pinned Ferrum image. It does **not** implement GA4GH protocol logic and does **not** ship RO-Crate or signed provenance. Cross-service evidence (JSON / PDF / RO-Crate) is **[HELIOS](https://github.com/SynapticFour/HELIOS)** (`helios-audit` 0.1.3 on PyPI, checked 2026-12-10; git tag `v0.1.3`; `main` may be a documentation commit ahead of that tag).
 
 ---
 

@@ -1,0 +1,39 @@
+# Version updates. Turned off on 2026-07-15 (599d894) by deleting this file,
+# after an earlier revision ignored every semver type and set
+# open-pull-requests-limit: 0.
+#
+# Monthly and grouped: one Actions pull request and one Python pull request.
+# Docker image tags in deploy/docker-compose/*.yml are not scanned. Dependabot's
+# docker ecosystem looks for Dockerfile and docker-compose.yml. Those image pins
+# stay a manual check.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      github_actions_all:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "pip"
+    directory: "/cli"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      python:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"

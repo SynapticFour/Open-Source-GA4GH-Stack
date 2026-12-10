@@ -21,7 +21,7 @@ This kit does not replace [Ferrum Lab Kit](https://github.com/SynapticFour/Ferru
 ## Limits
 
 - The integration layer is MIT. Upstream images are not all MIT or Apache-2.0. MongoDB on the Beacon path is `mongo:5.0.32` under the SSPL (STACK-OSS-001). The sentence "100% OSS components" is not the wording for this kit.
-- There is no GA4GH Passport or Visa check at the edge. oauth2-proxy checks that someone is signed in. [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+- The file, the query, and the analysis sit here as separate upstream services: DRS, Beacon, WES, and TES. This kit does not decide who this person is, and it does not decide whether they may see this case now. oauth2-proxy only checks that someone is signed in. A seal someone outside can check stays in [HELIOS](https://github.com/SynapticFour/HELIOS), not in this kit. [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 - Starter Kit DRS `0.2.0` is DRS 1.3.0-experimental. Caddy stays on the floating tag `caddy:2-alpine`.
 - This kit does not ship RO-Crate or a signed evidence trail. That stays in [HELIOS](https://github.com/SynapticFour/HELIOS).
 - `ga4gh-community-stack` was recorded on 2026-09-05 as not on PyPI. Install from this clone.

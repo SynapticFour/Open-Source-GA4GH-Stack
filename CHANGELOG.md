@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependabot version updates are on again. The schedule is monthly and grouped: GitHub Actions, and the version bounds in `cli/pyproject.toml`. The 15 July 2026 change ignored every update type and then deleted `.github/dependabot.yml`.
+- HELIOS references now name git tag `v0.1.3` and PyPI `helios-audit` 0.1.3, checked 2026-12-10.
 - Compose/Helm WES, TES, and oauth2-proxy images are version-pinned (Sapporo 2.2.6, Funnel 0.10.1, oauth2-proxy v7.15.4). `:latest` is not a pin.
 
 ### Added
