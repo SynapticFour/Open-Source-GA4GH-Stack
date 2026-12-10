@@ -14,7 +14,7 @@ This kit exists so a lab can compare upstream GA4GH services with [Ferrum Lab Ki
 
 - The integration layer is MIT. Upstream images are not all MIT or Apache-2.0. MongoDB on the Beacon path is `mongo:5.0.32` under the SSPL (STACK-OSS-001). The prohibited sentence "100% OSS components" is not the wording for this kit.
 - oauth2-proxy does not evaluate GA4GH Passports or Visas. [LIMITATIONS.md](LIMITATIONS.md), limitation 1.
-- Caddy remains the floating tag `caddy:2-alpine`. Tag pins are not digest pins. Limitation 6.
+- Caddy is the tag `caddy:2.11.9-alpine`. A tag pin is not a digest pin. Limitation 6.
 - This kit does not ship a cross-service RO-Crate. Signed evidence stays in [HELIOS](https://github.com/SynapticFour/HELIOS).
 - A green test run is not a clinical pilot and not a Synaptic Four production claim.
 

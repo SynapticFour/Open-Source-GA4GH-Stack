@@ -22,7 +22,7 @@ This kit does not replace [Ferrum Lab Kit](https://github.com/SynapticFour/Ferru
 
 - The integration layer is MIT. Upstream images are not all MIT or Apache-2.0. MongoDB on the Beacon path is `mongo:5.0.32` under the SSPL (STACK-OSS-001). The sentence "100% OSS components" is not the wording for this kit.
 - The file, the query, and the analysis sit here as separate upstream services: DRS, Beacon, WES, and TES. This kit does not decide who this person is, and it does not decide whether they may see this case now. oauth2-proxy only checks that someone is signed in. A seal someone outside can check stays in [HELIOS](https://github.com/SynapticFour/HELIOS), not in this kit. [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
-- Starter Kit DRS `0.2.0` is DRS 1.3.0-experimental. Caddy stays on the floating tag `caddy:2-alpine`.
+- Starter Kit DRS `0.2.0` is DRS 1.3.0-experimental. Caddy is the tag `caddy:2.11.9-alpine`. That tag is not a digest.
 - This kit does not ship RO-Crate or a signed evidence trail. That stays in [HELIOS](https://github.com/SynapticFour/HELIOS).
 - `ga4gh-community-stack` was recorded on 2026-09-05 as not on PyPI. Install from this clone.
 
@@ -35,8 +35,8 @@ The component table:
 | **WES** | [sapporo-wes/sapporo-service](https://github.com/sapporo-wes/sapporo-service) | `ghcr.io/sapporo-wes/sapporo-service:2.2.6` | Apache-2.0 |
 | **TES** | [ohsu-comp-bio/funnel](https://github.com/ohsu-comp-bio/funnel) | `ohsucompbio/funnel:0.10.1` | MIT |
 | **DRS** | [ga4gh/ga4gh-starter-kit-drs](https://github.com/ga4gh/ga4gh-starter-kit-drs) | `ga4gh/ga4gh-starter-kit-drs:0.2.0` | Apache-2.0 |
-| **OIDC gate** | [oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy) | `quay.io/oauth2-proxy/oauth2-proxy:v7.15.4` | MIT |
-| **Reverse proxy** | [Caddy](https://caddyserver.com/) | `caddy:2-alpine` | Apache-2.0 |
+| **OIDC gate** | [oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy) | `quay.io/oauth2-proxy/oauth2-proxy:v7.15.6` | MIT |
+| **Reverse proxy** | [Caddy](https://caddyserver.com/) | `caddy:2.11.9-alpine` | Apache-2.0 |
 
 Ingest tooling for Beacon: [beacon2-ri-tools-v2](https://github.com/EGA-archive/beacon2-ri-tools-v2). See [docs/DATA-INGEST.md](docs/DATA-INGEST.md).
 

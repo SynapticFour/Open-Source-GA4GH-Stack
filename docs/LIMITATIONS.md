@@ -63,15 +63,18 @@ Nothing in this kit automatically records a **DAG** of “**which WES run read w
 
 ---
 
-## Limitation 6: Caddy still floats; WES / TES / oauth2-proxy are tag-pinned
+## Limitation 6: Tag pins, and two images held back on purpose
 
-Docker Compose and Helm values pin WES, TES, and oauth2-proxy to **release tags**:
+Docker Compose and Helm values pin these images to **release tags**:
 
-- WES: `ghcr.io/sapporo-wes/sapporo-service:2.2.6`
-- TES: `ohsucompbio/funnel:0.10.1`
-- OIDC gate: `quay.io/oauth2-proxy/oauth2-proxy:v7.15.4`
+- WES: `ghcr.io/sapporo-wes/sapporo-service:2.2.6`. sapporo **2.4.2** exists. 2.4.0 mounts only `exe/`, `outputs/`, and a per-run `tmp/` into the engine, and `POST /runs` rejects `workflow_engine_parameters` while `executable_workflows.json` lists workflows. That path was not re-tested, so the pin stays 2.2.6.
+- TES: `ohsucompbio/funnel:0.10.1` (this one also carries a digest)
+- OIDC gate: `quay.io/oauth2-proxy/oauth2-proxy:v7.15.6`
+- Reverse proxy: `caddy:2.11.9-alpine`
+- Beacon: `ghcr.io/ega-archive/beacon2-pi-api:v2.1.2`. **v2.3.5** exists. v2.2.0 and later, including v2.3.5 checked on 2026-12-10, call `check_database_connections` before the server listens, and a failed ping exits the process with status 0. v2.1.2 does not run that gate.
+- MongoDB: `mongo:5.0.32`. MongoDB 5.0 reached end of life in October 2024. The pin stays with the Beacon image above. A newer Mongo line is a separate test, not a tag edit.
 
-**Caddy** remains `caddy:2-alpine` (floating). Tag pins are still **not** digest pins: upstream can retag. Prefer digests before any shared or long-lived deployment.
+Tag pins are still **not** digest pins: upstream can retag. Prefer digests before any shared or long-lived deployment.
 
 **Ferrum Lab Kit (positioning):** version-pinned images in release artifacts.
 
@@ -82,7 +85,7 @@ Docker Compose and Helm values pin WES, TES, and oauth2-proxy to **release tags*
 - **Beacon v2:** `beacon2-pi-api` is widely exercised, plugin-capable (incl. EUCAIM / GA4GH models per upstream docs), and actively maintained by EGA.
 - **WES:** **Sapporo** is one of the most **engine-complete** OSS WES implementations (Nextflow, Snakemake, CWL, WDL, Toil).
 - **TES / SLURM:** **Funnel** is a widely used OSS TES for submitting work to **SLURM**, AWS Batch, Google Batch, HTCondor, and local Docker. That is not a Synaptic Four production claim.
-- **Licensing:** this repository's integration layer is MIT. Upstreams are not all MIT or Apache-2.0. MongoDB is SSPL. Caddy is the floating tag `caddy:2-alpine`. DRS is 1.3.0-experimental on `ga4gh/ga4gh-starter-kit-drs:0.2.0`. The README component table is the list.
+- **Licensing:** this repository's integration layer is MIT. Upstreams are not all MIT or Apache-2.0. MongoDB is SSPL. Caddy is the tag `caddy:2.11.9-alpine`. DRS is 1.3.0-experimental on `ga4gh/ga4gh-starter-kit-drs:0.2.0`. The README component table is the list.
 - **Credibility:** Components from recognised organisations (EGA, OHSU CompBio, GA4GH Starter Kit team, Sapporo maintainers).
 
 ---

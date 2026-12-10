@@ -25,7 +25,7 @@ Rough sequence:
    - If Beacon never becomes ready, the **job fails** (HelixTest did not run; that is not a pass).
 5. **Seed** MongoDB with demo JSON (same collections as `lab-stack demo seed`):
    - `datasets`, `cohorts`, `individuals`, `genomicVariations` from `/demo/*.json` inside the Mongo container.
-6. Checkout **HelixTest** (`SynapticFour/HelixTest`). The workflow does not set a tag or a commit, so the job follows the default branch. Then run:
+6. Checkout **HelixTest** tag `v0.1.7` and Rust `1.91.1` (the channel in that tag's `rust-toolchain.toml`). Then run:
    - `cargo run --bin helixtest -- --all --mode ferrum --only beacon --verbose --report json --fail-level 0`
 7. **Grade** the JSON with **`lab-stack grade-helixtest`**, then upload **`helix-report-phase1`** (`/tmp/helix-report-phase1.json`).
 8. **Tear down** Compose (`down -v`).
@@ -45,7 +45,7 @@ Rough sequence:
 2. **`docker compose … config`** to validate the generated file.
 3. Start only **`sapporo`** (HelixTest talks to WES on the published host port; Beacon/Caddy are not required for this job).
 4. Wait until **`GET http://localhost:1122/service-info`** returns HTTP 200 (Sapporo default; see [Sapporo docs](https://sapporo-wes.github.io/sapporo/GettingStarted.html)). If Sapporo never becomes ready, the **job fails**.
-5. Checkout **HelixTest**. Same as Phase 1: no tag and no commit, so the job follows the default branch. Then run:
+5. Checkout **HelixTest** tag `v0.1.7` and Rust `1.91.1`, same as Phase 1. Then run:
    - `cargo run --bin helixtest -- --all --mode generic --only wes --verbose --report json --fail-level 0`
 6. **Grade** with **`lab-stack grade-helixtest`**, then upload artifact **`helix-report-phase2-wes`** (`/tmp/helix-report-phase2-wes.json`).
 7. Tear down (`down -v`).

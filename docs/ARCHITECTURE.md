@@ -17,4 +17,4 @@ This page is how the kit is composed. Each service stays an upstream project. Th
 
 ## Licence boundary
 
-The integration layer in this repository is MIT. Upstream images are not one OSI set. The Beacon path runs MongoDB `mongo:5.0.32` under the SSPL. The component table in the README is the list, including Caddy on the floating tag `caddy:2-alpine` and Starter Kit DRS `0.2.0`.
+The integration layer in this repository is MIT. Upstream images are not one OSI set. The Beacon path runs MongoDB `mongo:5.0.32` under the SSPL. The component table in the README is the list, including Caddy on the tag `caddy:2.11.9-alpine` and Starter Kit DRS `0.2.0`.

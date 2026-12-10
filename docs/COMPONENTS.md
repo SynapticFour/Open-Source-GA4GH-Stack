@@ -44,11 +44,11 @@ Exact versions and images are pinned in the root **README** and Compose fragment
 ## Edge authentication — oauth2-proxy
 
 - **Repository:** [oauth2-proxy/oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy)
-- **Image:** `quay.io/oauth2-proxy/oauth2-proxy:v7.15.4`
+- **Image:** `quay.io/oauth2-proxy/oauth2-proxy:v7.15.6`
 - **Role:** OIDC **authentication** in front of HTTP upstreams. **Not** GA4GH Passport-aware (see [LIMITATIONS.md](LIMITATIONS.md)).
 
 ## Reverse proxy — Caddy 2
 
 - **Project:** [Caddy](https://caddyserver.com/)
-- **Image:** `caddy:2-alpine`
+- **Image:** `caddy:2.11.9-alpine`
 - **Role:** Single-host routing to `/ga4gh/...` paths and `/oauth2/...` for the proxy.
