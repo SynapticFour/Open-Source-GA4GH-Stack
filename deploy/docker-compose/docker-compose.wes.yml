@@ -1,5 +1,8 @@
 services:
   sapporo:
+    # Stays on 2.2.6. sapporo 2.4.0 mounts only exe/, outputs/, and a per-run tmp/
+    # into the engine, and POST /runs rejects workflow_engine_parameters while
+    # executable_workflows.json lists workflows. That path was not re-tested.
     image: ghcr.io/sapporo-wes/sapporo-service:2.2.6
     ports:
       - "1122:1122"

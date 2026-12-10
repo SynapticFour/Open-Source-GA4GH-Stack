@@ -6,7 +6,7 @@ This page is meant for **decision support**, not marketing. Both stacks aim at *
 
 | Dimension | GA4GH Community Stack | Ferrum Lab Kit (reference) |
 |-----------|----------------------|---------------------------|
-| **Source model** | Not 100% OSI open source. MIT and Apache-2.0 images are in the kit; MongoDB is SSPL. Caddy uses floating tag `caddy:2-alpine`. DRS is Starter Kit `0.2.0` (DRS 1.3.0-experimental). | Productised kit; may bundle non-OSS or commercial options |
+| **Source model** | Not 100% OSI open source. MIT and Apache-2.0 images are in the kit; MongoDB is SSPL. Caddy is tag `caddy:2.11.9-alpine` (not a digest). DRS is Starter Kit `0.2.0` (DRS 1.3.0-experimental). | Productised kit; may bundle non-OSS or commercial options |
 | **Configuration** | Many formats (Python `conf.py`, YAML, INI, JSON) unified by templates + CLI | Single unified schema (e.g. `lab-kit.toml` style) |
 | **AuthZ / Passport** | OIDC login via oauth2-proxy only; **no** GA4GH Visa evaluation at the edge | Passport / **Visa** evaluation for controlled access built-in |
 | **DRS specification level** | Starter Kit **DRS 1.3.0-experimental** (pinned image) | Typically tracks **newer DRS** (e.g. 1.4) in product releases |
@@ -22,7 +22,7 @@ This page is meant for **decision support**, not marketing. Both stacks aim at *
 
 ## When to choose **GA4GH Community Stack**
 
-- The component table is acceptable, including SSPL MongoDB, floating Caddy tag `caddy:2-alpine`, and DRS 1.3.0-experimental, and you accept maintaining heterogenous configs.
+- The component table is acceptable, including SSPL MongoDB, Caddy tag `caddy:2.11.9-alpine` (not a digest), and DRS 1.3.0-experimental, and you accept maintaining heterogenous configs.
 - You already run **Funnel**, **Sapporo**, or **EGA Beacon** and want a **reference composition** + docs.
 - You **do not** need Passport-aware **Visa** enforcement at the reverse proxy.
 - You **do not** need a **conformance PDF** for a consortium gate *or* you generate evidence yourself.

@@ -1,5 +1,5 @@
 enabled: false
-image: caddy:2-alpine
+image: caddy:2.11.9-alpine
 site: localhost
 ingress:
   enabled: false
