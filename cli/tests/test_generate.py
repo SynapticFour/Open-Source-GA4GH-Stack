@@ -167,7 +167,7 @@ def test_redirect_uri_honored(tmp_path: Path) -> None:
     )
     generate_compose(_ctx(tmp_path, stack, demo=False))
     cfg = (tmp_path / "config" / "oauth2-proxy" / "oauth2-proxy.cfg").read_text(encoding="utf-8")
-    assert "https://custom.example/oauth2/callback" in cfg
+    assert 'redirect_url = "https://custom.example/oauth2/callback"' in cfg.splitlines()
 
 
 def test_keycloak_client_not_ls_login(tmp_path: Path) -> None:
@@ -210,7 +210,8 @@ def test_drs_external_url(tmp_path: Path) -> None:
     )
     generate_compose(_ctx(tmp_path, stack))
     text = (tmp_path / "config" / "drs" / "drs.config.yml").read_text(encoding="utf-8")
-    assert "https://drs.lab.example" in text
+    # Compare the whole YAML entry, not a URL substring (CodeQL URL-substring rule).
+    assert '  drs: "https://drs.lab.example"' in text.splitlines()
 
 
 def test_resolve_stack_config_yes_without_yaml(tmp_path: Path) -> None:
